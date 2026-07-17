@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tucano — Açaï Bowl & Coffee Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#7A1332;
+    --wine-deep:#5A0E24;
+    --wine-darker:#3E0A19;
+    --cream:#FBF4EC;
+    --gold:#C7A05A;
+    --blush:#E9BFC9;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--wine-darker);
+    color:var(--cream);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+  }
+  a{color:inherit;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 90% at 50% -10%, var(--wine) 0%, var(--wine-deep) 55%, var(--wine-darker) 100%);
+    padding:64px 24px 48px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .fronds{
+    position:absolute;
+    top:-10px;
+    width:220px;
+    opacity:.9;
+    pointer-events:none;
+  }
+  .fronds.left{left:-40px; transform:scaleX(-1) rotate(8deg);}
+  .fronds.right{right:-40px; transform:rotate(-4deg);}
+  .toucan{
+    width:76px;
+    height:76px;
+    margin:0 auto 18px;
+    display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 9vw, 3.6rem);
+    letter-spacing:.5px;
+    color:var(--cream);
+  }
+  .hero .sub{
+    font-family:'Jost', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.72rem;
+    color:var(--blush);
+    margin-top:10px;
+  }
+  .hero .loc{
+    margin-top:18px;
+    font-size:.85rem;
+    color:var(--blush);
+    opacity:.85;
+    font-style:italic;
+    font-family:'Fraunces', serif;
+  }
+
+  /* ---------- Sticky nav ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(62,10,25,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(233,191,201,.18);
+    overflow-x:auto;
+    white-space:nowrap;
+    padding:12px 16px;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav a{
+    display:inline-block;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--blush);
+    text-decoration:none;
+    padding:6px 14px;
+    border:1px solid rgba(233,191,201,.35);
+    border-radius:999px;
+    margin-right:8px;
+    transition:background .2s, color .2s;
+  }
+  nav a:hover, nav a:focus-visible{
+    background:var(--gold);
+    color:var(--wine-darker);
+    border-color:var(--gold);
+  }
+
+  /* ---------- Sections ---------- */
+  main{max-width:640px; margin:0 auto; padding:8px 20px 80px;}
+  section{padding:44px 0; border-bottom:1px solid rgba(233,191,201,.14);}
+  section:last-child{border-bottom:none;}
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .cat-head h2{
+    font-size:1.55rem;
+    color:var(--gold);
+  }
+  .cat-note{
+    font-size:.72rem;
+    color:var(--blush);
+    opacity:.75;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+  }
+  .divider{
+    width:34px;
+    height:2px;
+    background:var(--gold);
+    margin:14px 0 22px;
+    opacity:.6;
+  }
+  .col-labels{
+    display:flex;
+    justify-content:flex-end;
+    gap:18px;
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--blush);
+    opacity:.6;
+    margin-bottom:10px;
+  }
+  .item{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    padding:12px 0;
+  }
+  .item + .item{border-top:1px dotted rgba(233,191,201,.18);}
+  .item-name{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    color:var(--cream);
+  }
+  .item-desc{
+    font-family:'Jost', sans-serif;
+    font-size:.82rem;
+    color:var(--blush);
+    opacity:.8;
+    margin-top:3px;
+    line-height:1.4;
+  }
+  .price{
+    font-family:'Jost', sans-serif;
+    font-weight:500;
+    font-size:.95rem;
+    color:var(--gold);
+    white-space:nowrap;
+    padding-top:2px;
+  }
+  .price-pair{
+    display:flex;
+    gap:14px;
+    font-family:'Jost', sans-serif;
+    font-weight:500;
+    color:var(--gold);
+    white-space:nowrap;
+    padding-top:2px;
+    font-size:.95rem;
+  }
+  .price-pair span{opacity:.55; font-weight:300;}
+
+  .extras{
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid rgba(233,191,201,.14);
+  }
+  .extras h3{
+    font-family:'Jost', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:.7rem;
+    color:var(--blush);
+    opacity:.7;
+    margin-bottom:10px;
+  }
+  .extras .item-name{font-size:.9rem; font-family:'Jost', sans-serif; color:var(--cream); opacity:.9;}
+
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    color:var(--blush);
+    opacity:.55;
+    font-size:.72rem;
+    letter-spacing:1px;
+  }
+  footer .mark{width:40px; opacity:.6; margin-bottom:10px;}
+
+  @media (min-width:640px){
+    .hero{padding:80px 24px 56px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Tucano</h1>
+  <div class="sub">Açaï Bowl &amp; Coffee Shop</div>
+  <div class="loc">Nouméa · Nouvelle-Calédonie</div>
+</header>
+
+<nav aria-label="Catégories du menu">
+  <a href="#cafe">Café</a>
+  <a href="#iced">Iced Drinks</a>
+  <a href="#matcha">Matcha</a>
+  <a href="#coco">Eau de Coco</a>
+  <a href="#coldbrew">Cold Brew</a>
+  <a href="#smoothie">Smoothies</a>
+  <a href="#acai">Açaï Bowl</a>
+  <a href="#avotoast">Avocado Toast</a>
+  <a href="#sandwich">Sandwiches</a>
+  <a href="#chia">Chia Pudding</a>
+  <a href="#patisserie">Pâtisseries</a>
+</nav>
+
+<main>
+
+  <section id="cafe">
+    <div class="cat-head"><h2>Café</h2></div>
+    <div class="divider"></div>
+
+    <div class="item"><div class="item-name">Expresso</div><div class="price">380 F</div></div>
+    <div class="item"><div class="item-name">Double expresso</div><div class="price">500 F</div></div>
+    <div class="item"><div class="item-name">Macchiato</div><div class="price">420 F</div></div>
+
+    <div class="col-labels"><span>Regular · 180 ml</span><span>Large · 360 ml</span></div>
+    <div class="item"><div class="item-name">Long Black</div><div class="price-pair"><span>410 F /</span> 540 F</div></div>
+    <div class="item"><div class="item-name">Cappuccino</div><div class="price-pair"><span>520 F /</span> 650 F</div></div>
+    <div class="item"><div class="item-name">Latte</div><div class="price-pair"><span>520 F /</span> 650 F</div></div>
+    <div class="item"><div class="item-name">Flat White</div><div class="price-pair"><span>520 F /</span> 650 F</div></div>
+    <div class="item"><div class="item-name">Mocha</div><div class="price-pair"><span>570 F /</span> 720 F</div></div>
+    <div class="item"><div class="item-name">Hot Matcha Latte</div><div class="price-pair"><span>600 F /</span> 750 F</div></div>
+    <div class="item"><div class="item-name">Chai Latte</div><div class="price-pair"><span>520 F /</span> 650 F</div></div>
+    <div class="item"><div class="item-name">Dirty Chai Latte</div><div class="price-pair"><span>570 F /</span> 720 F</div></div>
+    <div class="item"><div class="item-name">Chocolat</div><div class="price-pair"><span>520 F /</span> 650 F</div></div>
+    <div class="item"><div class="item-name">Décaféiné</div><div class="price-pair"><span>400 F /</span> 520 F</div></div>
+    <div class="item"><div class="item-name">Thé</div><div class="price">500 F</div></div>
+
+    <div class="extras">
+      <h3>Extras</h3>
+      <div class="item"><div class="item-name">Extra shot</div><div class="price">+150 F</div></div>
+      <div class="item"><div class="item-name">Lait végétal avoine ou amande</div><div class="price">+150 F</div></div>
+      <div class="item"><div class="item-name">Sirop — vanille, noisette, caramel</div><div class="price">+80 F</div></div>
+      <div class="item"><div class="item-name">Extra cold foam</div><div class="price">+100 F</div></div>
+    </div>
+  </section>
+
+  <section id="iced">
+    <div class="cat-head"><h2>Iced Drinks</h2><span class="cat-note">500 ml</span></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Iced Latte</div><div class="price">700 F</div></div>
+    <div class="item"><div class="item-name">Iced Caramel Macchiato</div><div class="price">820 F</div></div>
+    <div class="item"><div class="item-name">Iced Mocha</div><div class="price">820 F</div></div>
+    <div class="item"><div class="item-name">Iced Ube Latte</div><div class="price">820 F</div></div>
+    <div class="item"><div class="item-name">Iced Chocolat</div><div class="price">750 F</div></div>
+  </section>
+
+  <section id="matcha">
+    <div class="cat-head"><h2>Matcha</h2><span class="cat-note">500 ml</span></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Iced Matcha</div><div class="price">820 F</div></div>
+    <div class="item"><div class="item-name">Strawberry Matcha</div><div class="price">850 F</div></div>
+    <div class="item"><div class="item-name">Creamy Mango Matcha</div><div class="price">950 F</div></div>
+  </section>
+
+  <section id="coco">
+    <div class="cat-head"><h2>Eau de Coco</h2><span class="cat-note">500 ml</span></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Matcha Cloud</div><div class="price">850 F</div></div>
+    <div class="item"><div class="item-name">Coconut Espresso</div><div class="price">850 F</div></div>
+    <div class="item"><div class="item-name">Lavender Dream</div><div class="price">850 F</div></div>
+  </section>
+
+  <section id="coldbrew">
+    <div class="cat-head"><h2>Cold Brew</h2><span class="cat-note">Café extrait à froid · 500 ml</span></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Cold Brew</div><div class="price">600 F</div></div>
+    <div class="item"><div class="item-name">Brew-misu</div><div class="price">850 F</div></div>
+    <div class="item"><div class="item-name">Mont Blanc</div><div class="price">850 F</div></div>
+
+    <div class="extras">
+      <h3>Extras</h3>
+      <div class="item"><div class="item-name">Extra cold foam</div><div class="price">+100 F</div></div>
+    </div>
+  </section>
+
+  <section id="smoothie">
+    <div class="cat-head"><h2>Smoothie</h2><span class="cat-note">500 ml · 1 150 F</span></div>
+    <div class="divider"></div>
+    <div class="item"><div><div class="item-name">Beach Glow</div><div class="item-desc">Fraise, banane, collagène, miel, lait d'avoine</div></div></div>
+    <div class="item"><div><div class="item-name">Summer</div><div class="item-desc">Mangue, banane, ananas, lait d'avoine (déco yaourt grec)</div></div></div>
+    <div class="item"><div><div class="item-name">Dragon Energy</div><div class="item-desc">Fraise, betterave, banane, miel, lait d'avoine (déco yaourt grec)</div></div></div>
+    <div class="item"><div><div class="item-name">Green</div><div class="item-desc">Kiwi, épinard, pomme, banane, spiruline verte, miel, lait d'avoine</div></div></div>
+  </section>
+
+  <section id="acai">
+    <div class="cat-head"><h2>Açaï Bowl</h2></div>
+    <div class="divider"></div>
+    <div class="item"><div><div class="item-name">Regular</div><div class="item-desc">360 ml · 3 toppings / 1 coulis</div></div><div class="price">1 300 F</div></div>
+    <div class="item"><div><div class="item-name">Large</div><div class="item-desc">500 ml · 4 toppings / 2 coulis</div></div><div class="price">1 700 F</div></div>
+
+    <div class="extras">
+      <h3>Toppings au choix</h3>
+      <div class="item-desc" style="margin-bottom:14px;">
+        Pépites de chocolat · Granola maison chocolat · Muesli croustillant pécan · Cacahuètes concassées · Baie de goji · Poudre de spéculos · Coco râpé · Chia pudding · Beurre de cacahuète · Banane · Kiwi
+      </div>
+      <h3>Coulis au choix</h3>
+      <div class="item-desc" style="margin-bottom:14px;">
+        Miel · Fraise · Chocolat noir · Caramel · Noisette
+      </div>
+      <div class="item"><div class="item-name">Beurre d'amande</div><div class="price">+100 F</div></div>
+    </div>
+  </section>
+
+  <section id="avotoast">
+    <div class="cat-head"><h2>Avocado Toast</h2><span class="cat-note">Servis jusqu'à 16h</span></div>
+    <div class="divider"></div>
+    <div class="item"><div><div class="item-name">Classic Avo Toast / oeuf</div><div class="item-desc">Cream cheese, avocat, oeuf, chilli flake, balsamique</div></div><div class="price">1 350 F</div></div>
+    <div class="item"><div><div class="item-name">Smoked Salmon Avo Toast</div><div class="item-desc">Cream cheese, avocat, saumon fumé, citron, micropousses</div></div><div class="price">1 650 F</div></div>
+    <div class="item"><div><div class="item-name">Feta Avo Toast / oeuf</div><div class="item-desc">Cream cheese, avocat, oeuf, feta, graine de sésame</div></div><div class="price">1 450 F</div></div>
+    <div class="item"><div><div class="item-name">Hummus Crunch Avo Toast</div><div class="item-desc">Cream cheese, avocat, houmous de betterave, pois chiches grillés, graine de sésame</div></div><div class="price">1 350 F</div></div>
+
+    <div class="extras">
+      <h3>Extras</h3>
+      <div class="item"><div class="item-name">Extra oeuf</div><div class="price">+150 F</div></div>
+    </div>
+  </section>
+
+  <section id="sandwich">
+    <div class="cat-head"><h2>Sandwiches Toastés</h2><span class="cat-note">Servis jusqu'à 16h</span></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Ham &amp; Cheese</div><div class="price">1 050 F</div></div>
+    <div class="item"><div class="item-name">Italian Tomates Mozza Pesto</div><div class="price">1 050 F</div></div>
+  </section>
+
+  <section id="chia">
+    <div class="cat-head"><h2>Chia Pudding</h2><span class="cat-note">360 ml</span></div>
+    <div class="divider"></div>
+    <div class="item"><div><div class="item-name">Chia Pudding Classique</div><div class="item-desc">Chia lait de coco, yaourt, granola maison, banane, beurre de cacahuète</div></div><div class="price">900 F</div></div>
+  </section>
+
+  <section id="patisserie">
+    <div class="cat-head"><h2>Pâtisseries Maison</h2></div>
+    <div class="divider"></div>
+    <div class="item"><div class="item-name">Banana Bread</div><div class="price">500 F</div></div>
+    <div class="item"><div class="item-name">Cookie</div><div class="price">380 F</div></div>
+  </section>
+
+</main>
+
+<footer>
+  Tucano — Açaï Bowl &amp; Coffee Shop · Nouméa
+</footer>
+
+</body>
+</html>
